@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee profile including registered facial photo and bounded device ID",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Unique username or code (e.g. 7553)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the employee"
+        },
+        "department": {
+          "type": "string",
+          "description": "Department name, e.g. Accounting, IT, Sales"
+        },
+        "registeredPhoto": {
+          "type": "string",
+          "description": "Base64 encoded reference face photo for AI verification"
+        },
+        "registeredAt": {
+          "type": "string",
+          "description": "ISO timestamp of registration"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Bounded device ID for anti-proxy logic"
+        },
+        "hasFixedShift": {
+          "type": "boolean",
+          "description": "True if employee has a permanent/fixed daily shift"
+        },
+        "fixedShift1Start": {
+          "type": "string",
+          "description": "Daily Shift 1 start hour e.g. 08:00"
+        },
+        "fixedShift1End": {
+          "type": "string",
+          "description": "Daily Shift 1 end hour e.g. 12:00"
+        },
+        "fixedShift2Start": {
+          "type": "string",
+          "description": "Daily Shift 2 start hour e.g. 14:00"
+        },
+        "fixedShift2End": {
+          "type": "string",
+          "description": "Daily Shift 2 end hour e.g. 17:00"
+        }
+      },
+      "required": ["code", "name", "department"]
+    },
+    "CheckInRecord": {
+      "title": "CheckInRecord",
+      "description": "Check-in or check-out transaction record",
+      "type": "object",
+      "properties": {
+        "employeeId": {
+          "type": "string",
+          "description": "ID/code of the employee"
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Name at time of record creation"
+        },
+        "department": {
+          "type": "string",
+          "description": "Department at time of record creation"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["in", "out"],
+          "description": "Type of event"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "ISO timestamp representing the event time"
+        },
+        "photo": {
+          "type": "string",
+          "description": "Base64 encoded face photo captured live"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "The browser device ID where transaction happened"
+        },
+        "aiVerification": {
+          "type": "string",
+          "description": "JSON serialized verification outcome"
+        },
+        "delayMinutes": {
+          "type": "number",
+          "description": "Minutes late to check-in or early for check-out"
+        }
+      },
+      "required": ["employeeId", "type", "timestamp", "photo", "deviceId"]
+    },
+    "WorkShift": {
+      "title": "WorkShift",
+      "description": "Scheduled work shift for a specific employee on a specific date",
+      "type": "object",
+      "properties": {
+        "employeeId": {
+          "type": "string",
+          "description": "Relevant employee code"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date format e.g. YYYY-MM-DD"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time e.g. 07:00"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "End time e.g. 12:00"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional notes"
+        }
+      },
+      "required": ["employeeId", "date", "startTime", "endTime"]
+    }
+  },
+  "firestore": {
+    "/employees/{employeeId}": {
+      "schema": "Employee",
+      "description": "Stores user accounts and credentials"
+    },
+    "/check_ins/{recordId}": {
+      "schema": "CheckInRecord",
+      "description": "Stores transaction check-in and check-out logs"
+    },
+    "/shifts/{shiftId}": {
+      "schema": "WorkShift",
+      "description": "Stores schedules for employees"
+    }
+  }
+}

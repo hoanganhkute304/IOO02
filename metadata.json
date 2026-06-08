@@ -1,0 +1,6 @@
+{
+  "name": "In Or Out (IOO)",
+  "description": "Hệ thống chấm công chụp ảnh xác thực khuôn mặt AI bằng camera và chống chấm công hộ bằng liên kết thiết bị.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

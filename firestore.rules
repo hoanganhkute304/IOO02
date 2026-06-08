@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Employees collection
+    match /employees/{employeeId} {
+      allow read, write: if true;
+    }
+
+    // Check-in records
+    match /check_ins/{recordId} {
+      allow read, write: if true;
+    }
+
+    // Shifts
+    match /shifts/{shiftId} {
+      allow read, write: if true;
+    }
+
+    // Settings collection (gps, departments)
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+  }
+}
